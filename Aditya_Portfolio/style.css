@@ -1,0 +1,2286 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --background: #080910;
+    --purple: #a78bfa;
+    --white: #f5f3ff;
+    --muted: #a1a1b5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Background grid */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(#ffffff06 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff06 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Cursor spotlight */
+
+#cursor-glow {
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle,
+            rgba(139, 92, 246, 0.12),
+            transparent 70%);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Glass navigation */
+
+nav {
+    position: fixed;
+    top: 20px;
+    left: 5%;
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 35px;
+    background: rgba(15, 15, 25, 0.65);
+    backdrop-filter: blur(20px);
+    border: 1px solid #ffffff15;
+    border-radius: 18px;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--purple);
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--purple);
+    text-shadow: 0 0 15px #a78bfa;
+}
+
+/* Hero section */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 140px 10% 70px;
+    position: relative;
+    background: radial-gradient(ellipse at 80% 50%,
+            #28134b66,
+            transparent 55%);
+}
+
+.hero-content {
+    width: 55%;
+    animation: entrance 1.2s ease forwards;
+}
+
+.status {
+    display: inline-block;
+    padding: 9px 18px;
+    border: 1px solid #a78bfa40;
+    border-radius: 30px;
+    background: #a78bfa0c;
+    color: var(--purple);
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+}
+
+.hero-content>p {
+    font-size: 23px;
+    color: var(--muted);
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(65px, 9vw, 145px);
+    letter-spacing: -5px;
+    line-height: 1.1;
+    margin: 10px 0;
+}
+
+.hero h1 span {
+    color: var(--purple);
+    text-shadow: 0 0 40px #8b5cf6;
+}
+
+.hero h2 {
+    font-size: clamp(22px, 3vw, 38px);
+    font-weight: 500;
+    background: linear-gradient(90deg, #ffffff, #a78bfa);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero .description {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-top: 20px;
+    max-width: 480px;
+}
+
+/* Premium buttons */
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 35px;
+}
+
+.buttons a {
+    padding: 15px 28px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s ease;
+}
+
+.primary {
+    color: white;
+    background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+    box-shadow: 0 0 25px #8b5cf640;
+}
+
+.primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 40px #8b5cf670;
+}
+
+.secondary {
+    color: white;
+    border: 1px solid #ffffff30;
+    background: #ffffff05;
+}
+
+.secondary:hover {
+    border-color: var(--purple);
+    background: #a78bfa15;
+    transform: translateY(-5px);
+}
+
+/* Animated sphere placeholder */
+
+#orb-container {
+    width: 40%;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#orb-container:empty::before {
+    content: "";
+    width: 75%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%,
+            #c4b5fd,
+            #7c3aed 25%,
+            #25124d 55%,
+            #080910 80%);
+    border: 1px solid #a78bfa;
+    box-shadow:
+        0 0 50px #8b5cf650,
+        0 0 100px #8b5cf630,
+        inset 0 0 40px #a78bfa40;
+    animation: floating 5s ease-in-out infinite;
+}
+
+/* Animations */
+
+@keyframes entrance {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes floating {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-25px);
+    }
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #7c3aed;
+    border-radius: 10px;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 768px) {
+    nav {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: 13px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 180px 7% 50px;
+        gap: 40px;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .buttons {
+        justify-content: center;
+    }
+
+    #orb-container {
+        width: 75%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Interactive neural sphere */
+
+#orb-container {
+    position: relative;
+    filter: drop-shadow(0 0 20px #8b5cf640);
+}
+
+#orb-container canvas {
+    display: block;
+    touch-action: pan-y;
+}
+
+/* Cursor visibility */
+
+body {
+    isolation: isolate;
+}
+
+#cursor-glow {
+    z-index: 0;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* Prevent text animation layout shifts */
+
+.hero h2 {
+    min-height: 2.5em;
+}
+
+/* Text selection */
+
+::selection {
+    background: #8b5cf6;
+    color: white;
+}
+
+/* =================================
+   TECH CURSOR FOLLOWER
+================================= */
+
+.tech-pointer {
+    position: fixed;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0;
+    color: #b69aff;
+    transition: width .25s, height .25s,
+        opacity .2s, color .25s;
+    filter: drop-shadow(0 0 7px currentColor);
+}
+
+.pointer-ring {
+    position: absolute;
+    inset: 0;
+    border: 1px dashed currentColor;
+    border-radius: 50%;
+    animation: pointerRotate 6s linear infinite;
+}
+
+.pointer-inner {
+    position: absolute;
+    inset: 8px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    opacity: .5;
+}
+
+.pointer-dot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: currentColor;
+    transform: translate(-50%, -50%);
+}
+
+.crosshair-x {
+    position: absolute;
+    top: 50%;
+    left: -6px;
+    right: -6px;
+    height: 1px;
+    background: linear-gradient(to right,
+            currentColor 12%,
+            transparent 12% 88%,
+            currentColor 88%);
+}
+
+.crosshair-y {
+    position: absolute;
+    left: 50%;
+    top: -6px;
+    bottom: -6px;
+    width: 1px;
+    background: linear-gradient(to bottom,
+            currentColor 12%,
+            transparent 12% 88%,
+            currentColor 88%);
+}
+
+.pointer-hover {
+    width: 65px;
+    height: 65px;
+    color: #67e8f9;
+}
+
+.pointer-click {
+    width: 25px;
+    height: 25px;
+}
+
+@keyframes pointerRotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =================================
+   ACTIVE NAVIGATION
+================================= */
+
+.nav-links a {
+    position: relative;
+}
+
+.nav-links a.active {
+    color: #c4b5fd;
+}
+
+.nav-links a.active::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #a78bfa;
+    box-shadow: 0 0 12px #a78bfa;
+}
+
+
+/* =================================
+   INNER PAGE DESIGN
+================================= */
+
+.page {
+    min-height: 100vh;
+    padding: 160px 10% 80px;
+    background: radial-gradient(ellipse at top right,
+            #30145155,
+            transparent 55%);
+    animation: entrance .8s ease;
+}
+
+.eyebrow {
+    color: #a78bfa;
+    font-size: 13px;
+    letter-spacing: 4px;
+}
+
+.page-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(42px, 6vw, 85px);
+    letter-spacing: -2px;
+    line-height: 1.15;
+    margin: 20px 0;
+}
+
+.page-title span {
+    color: #a78bfa;
+    text-shadow: 0 0 30px #8b5cf640;
+}
+
+.page-description {
+    color: #a1a1b5;
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 700px;
+    margin-bottom: 45px;
+}
+
+
+/* =================================
+   BENTO GRID
+================================= */
+
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.large-card {
+    grid-column: span 2;
+}
+
+.tech-card {
+    position: relative;
+    padding: 30px;
+    border: 1px solid #ffffff15;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #171324, #0e0e17);
+    overflow: hidden;
+    transition: .35s ease;
+}
+
+.tech-card:hover {
+    transform: translateY(-7px);
+    border-color: #a78bfa80;
+    box-shadow: 0 15px 45px #8b5cf620;
+}
+
+.card-number {
+    color: #a78bfa;
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+.tech-card h2 {
+    font-size: 26px;
+    margin: 18px 0 12px;
+}
+
+.tech-card p {
+    color: #a1a1b5;
+    line-height: 1.8;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.tags span {
+    padding: 8px 14px;
+    font-size: 13px;
+    border-radius: 8px;
+    background: #a78bfa12;
+    border: 1px solid #a78bfa25;
+    color: #c4b5fd;
+    transition: .25s;
+}
+
+.tags span:hover {
+    background: #a78bfa25;
+    border-color: #a78bfa;
+}
+
+
+/* =================================
+   PROJECT SHOWCASE
+================================= */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.project-card {
+    padding: 20px;
+}
+
+.project-visual {
+    position: relative;
+    height: 190px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border: 1px solid #ffffff15;
+}
+
+.project-visual span {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #ffffffa0;
+}
+
+.project-visual strong {
+    font-size: 65px;
+    font-family: 'Space Grotesk', sans-serif;
+    transition: .4s ease;
+}
+
+.project-card:hover .project-visual strong {
+    transform: scale(1.15) rotate(-5deg);
+}
+
+.ai-visual {
+    background: radial-gradient(circle, #47228b, #130e20);
+    color: #c4b5fd;
+}
+
+.web-visual {
+    background: radial-gradient(circle, #164e63, #071820);
+    color: #67e8f9;
+}
+
+.couple-visual {
+    background: radial-gradient(circle, #831843, #240e1b);
+    color: #f9a8d4;
+}
+
+
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 1000px) {
+    .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+
+    .page {
+        padding: 180px 6% 50px;
+    }
+
+    .bento-grid,
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .large-card {
+        grid-column: span 1;
+    }
+
+    .tech-card {
+        padding: 24px;
+    }
+}
+
+@media (hover: none),
+(pointer: coarse),
+(prefers-reduced-motion: reduce) {
+
+    .tech-pointer {
+        display: none;
+    }
+}
+
+/* =========================================
+   GAMING HUD THEME UPGRADE
+========================================= */
+
+:root {
+    --gaming-red: #ff304f;
+    --gaming-purple: #8b5cf6;
+    --gaming-dark: #080910;
+}
+
+/* Cinematic background */
+
+body {
+    background: #080910;
+}
+
+.hero {
+    isolation: isolate;
+    overflow: hidden;
+
+    background:
+        radial-gradient(ellipse at 85% 25%,
+            #ff003014,
+            transparent 40%),
+        radial-gradient(ellipse at 75% 55%,
+            #7137db30,
+            transparent 45%),
+        radial-gradient(ellipse at 5% 95%,
+            #a5002520,
+            transparent 40%),
+        linear-gradient(125deg,
+            #080910,
+            #100c1b,
+            #090910);
+}
+
+
+/* =========================================
+   FUTURISTIC CIRCUIT BACKGROUND
+========================================= */
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900'%3E%3Cg fill='none' stroke='%238b5cf6' stroke-width='1.2'%3E%3Cpath d='M0 220 H100 L160 160 H400 L460 100 H700'/%3E%3Cpath d='M800 160 H950 L1000 110 H1440'/%3E%3Cpath d='M0 730 H150 L210 790 H450'/%3E%3Cpath d='M900 820 H1120 L1180 760 H1370 L1440 690'/%3E%3C/g%3E%3Cg fill='none' stroke='%23ff304f' stroke-width='1.4'%3E%3Cpath d='M1440 300 H1320 L1270 350 H1170'/%3E%3Cpath d='M0 500 H60 L110 550 H230'/%3E%3Cpath d='M650 900 V840 L700 790 H800'/%3E%3C/g%3E%3Cg fill='%23a78bfa'%3E%3Ccircle cx='100' cy='220' r='3'/%3E%3Ccircle cx='450' cy='790' r='3'/%3E%3Ccircle cx='1120' cy='820' r='3'/%3E%3C/g%3E%3Cg fill='%23ff304f'%3E%3Ccircle cx='1170' cy='350' r='3'/%3E%3Ccircle cx='230' cy='550' r='3'/%3E%3C/g%3E%3C/svg%3E");
+
+    background-size: 100% 100%;
+    opacity: 0.42;
+}
+
+
+/* =========================================
+   3D GAMING GRID FLOOR
+========================================= */
+
+.hero::after {
+    content: "";
+    position: absolute;
+
+    left: -15%;
+    bottom: -8%;
+
+    width: 130%;
+    height: 48%;
+
+    background-image:
+        linear-gradient(#8b5cf640 1px,
+            transparent 1px),
+        linear-gradient(90deg,
+            #8b5cf640 1px,
+            transparent 1px);
+
+    background-size: 65px 65px;
+
+    transform: perspective(420px) rotateX(48deg);
+
+    transform-origin: center bottom;
+
+    mask-image: linear-gradient(transparent,
+            black 65%);
+
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: -1;
+}
+
+
+/* =========================================
+   NEURAL GLOBE UPGRADE
+========================================= */
+
+#orb-container {
+    position: relative;
+
+    filter:
+        drop-shadow(0 0 25px #8b5cf660) drop-shadow(0 0 35px #ff304f18);
+
+    z-index: 2;
+}
+
+#orb-container canvas {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* Holographic platform below the globe */
+
+#orb-container::after {
+    content: "";
+    position: absolute;
+
+    bottom: 4%;
+    left: 10%;
+
+    width: 80%;
+    height: 15%;
+
+    border: 2px solid #8b5cf690;
+    border-radius: 50%;
+
+    background:
+        radial-gradient(ellipse,
+            #8b5cf620,
+            transparent 70%);
+
+    box-shadow:
+        0 0 20px #8b5cf650,
+        0 0 45px #ff304f25,
+        inset 0 0 20px #8b5cf640;
+
+    animation: platformPulse 4s ease-in-out infinite;
+
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes platformPulse {
+
+    0%,
+    100% {
+        opacity: 0.55;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.9;
+        transform: scale(1.05);
+    }
+}
+
+
+/* =========================================
+   GAMING NAVIGATION BAR
+========================================= */
+
+nav {
+    background: rgba(12, 10, 20, 0.85);
+
+    border: 1px solid #8b5cf625;
+
+    box-shadow:
+        0 0 25px #8b5cf610,
+        inset 0 -1px 0 #ff304f25;
+}
+
+.logo {
+    background: linear-gradient(110deg,
+            #c4b5fd,
+            #a78bfa,
+            #ff506c);
+
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-links a:hover {
+    color: #ff506c;
+    text-shadow: 0 0 15px #ff304f80;
+}
+
+.nav-links a.active::after {
+    background: linear-gradient(90deg,
+            #8b5cf6,
+            #ff304f);
+}
+
+
+/* =========================================
+   HERO TEXT ENHANCEMENTS
+========================================= */
+
+.hero-content {
+    z-index: 3;
+}
+
+.hero h1 span {
+    color: #ff405f;
+
+    text-shadow:
+        0 0 20px #ff304f70,
+        0 0 40px #8b5cf640;
+}
+
+.hero h2 {
+    background: linear-gradient(90deg,
+            #ffffff,
+            #c4b5fd,
+            #ff7188);
+
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.status {
+    border-color: #ff304f40;
+
+    background: linear-gradient(90deg,
+            #8b5cf615,
+            #ff304f10);
+}
+
+
+/* =========================================
+   PREMIUM GAMING BUTTONS
+========================================= */
+
+.primary {
+    position: relative;
+    overflow: hidden;
+
+    background: linear-gradient(120deg,
+            #8b5cf6,
+            #6d28d9,
+            #a51c49);
+
+    border: 1px solid #a78bfa50;
+
+    box-shadow:
+        0 0 25px #8b5cf640,
+        0 0 15px #ff304f15;
+}
+
+.primary:hover {
+    border-color: #ff506c;
+
+    box-shadow:
+        0 0 30px #8b5cf660,
+        0 0 35px #ff304f40;
+}
+
+.primary::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+
+    background: linear-gradient(90deg,
+            transparent,
+            #ffffff30,
+            transparent);
+
+    transform: skewX(-25deg);
+    transition: left 0.6s;
+    pointer-events: none;
+}
+
+.primary:hover::after {
+    left: 150%;
+}
+
+.secondary:hover {
+    border-color: #ff304f;
+    background: #ff304f10;
+
+    box-shadow: 0 0 20px #ff304f25;
+}
+
+
+/* =========================================
+   UPGRADED TECHY POINTER FOLLOWER
+========================================= */
+
+.tech-pointer {
+    width: 46px;
+    height: 46px;
+    color: #a78bfa;
+
+    filter:
+        drop-shadow(0 0 6px #8b5cf6) drop-shadow(0 0 4px #ff304f60);
+}
+
+.pointer-ring {
+    border: 1px dashed #a78bfa;
+    border-top-color: #ff304f;
+    border-bottom-color: #ff304f;
+
+    animation: pointerRotate 5s linear infinite;
+}
+
+.pointer-inner {
+    border: 1px solid #ff304f;
+    opacity: 0.55;
+}
+
+.pointer-dot {
+    background: #ff405f;
+    box-shadow: 0 0 12px #ff304f;
+}
+
+.crosshair-x,
+.crosshair-y {
+    color: #ff506c;
+}
+
+.pointer-hover {
+    width: 65px;
+    height: 65px;
+    color: #ff304f;
+}
+
+.pointer-hover .pointer-ring {
+    border-color: #ff304f;
+}
+
+.pointer-click {
+    width: 25px;
+    height: 25px;
+}
+
+
+/* Red and purple cursor spotlight */
+
+#cursor-glow {
+    background: radial-gradient(circle,
+            #ff304f12,
+            #8b5cf60a 35%,
+            transparent 70%);
+}
+
+
+/* =========================================
+   OTHER PAGES - MATCHING THEME
+========================================= */
+
+.page {
+    background:
+        radial-gradient(ellipse at top right,
+            #ff304f12,
+            transparent 40%),
+        radial-gradient(ellipse at bottom left,
+            #8b5cf615,
+            transparent 50%);
+}
+
+.tech-card:hover {
+    border-color: #ff304f60;
+
+    box-shadow:
+        0 15px 35px #8b5cf620,
+        0 0 20px #ff304f15;
+}
+
+.page-title span {
+    background: linear-gradient(90deg,
+            #a78bfa,
+            #ff506c);
+
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(#8b5cf6,
+            #ff304f);
+}
+
+
+/* =========================================
+   RESPONSIVE AND ACCESSIBLE
+========================================= */
+
+@media (max-width: 768px) {
+    .hero::before {
+        opacity: 0.2;
+    }
+
+    .hero::after {
+        height: 30%;
+        opacity: 0.2;
+    }
+
+    #orb-container::after {
+        bottom: 2%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #orb-container::after,
+    .pointer-ring {
+        animation: none;
+    }
+}
+
+/* =========================================
+   ROYAL GOLD GAMING UPGRADE
+========================================= */
+
+:root {
+    --gold: #ffd166;
+    --metallic-gold: #d4af37;
+    --dark-gold: #a67c20;
+}
+
+
+/* =========================================
+   GOLDEN AMBIENT BACKGROUND
+========================================= */
+
+.hero {
+    background:
+        radial-gradient(ellipse at 95% 10%,
+            #d4af3718,
+            transparent 35%),
+        radial-gradient(ellipse at 85% 25%,
+            #ff003014,
+            transparent 40%),
+        radial-gradient(ellipse at 75% 55%,
+            #7137db30,
+            transparent 45%),
+        radial-gradient(ellipse at 5% 95%,
+            #a5002520,
+            transparent 40%),
+        linear-gradient(125deg,
+            #080910,
+            #100c1b,
+            #090910);
+}
+
+
+/* Gold and violet grid floor */
+
+.hero::after {
+    background-image:
+        linear-gradient(#d4af3730 1px,
+            transparent 1px),
+        linear-gradient(90deg,
+            #8b5cf640 1px,
+            transparent 1px);
+}
+
+
+/* =========================================
+   PREMIUM NAVIGATION
+========================================= */
+
+nav {
+    border: 1px solid #d4af3730;
+
+    box-shadow:
+        0 0 25px #8b5cf610,
+        inset 0 -1px 0 #d4af3730,
+        0 0 15px #ff304f08;
+}
+
+.logo {
+    background: linear-gradient(110deg,
+            #fff0b3,
+            #ffd166,
+            #d4af37,
+            #a78bfa);
+
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+
+    text-shadow:
+        0 0 15px #ffd16660;
+}
+
+.nav-links a.active {
+    color: var(--gold);
+}
+
+.nav-links a.active::after {
+    background: linear-gradient(90deg,
+            #8b5cf6,
+            #ffd166,
+            #ff304f);
+
+    box-shadow: 0 0 12px #ffd16660;
+}
+
+
+/* =========================================
+   HERO TEXT
+========================================= */
+
+.hero h1 span {
+    color: var(--gold);
+
+    text-shadow:
+        0 0 20px #ffd16680,
+        0 0 40px #d4af3740;
+}
+
+.hero h2 {
+    background: linear-gradient(90deg,
+            #ffffff,
+            #c4b5fd,
+            #ffd166,
+            #ff7188);
+
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.status {
+    color: #ffd166;
+    border-color: #d4af3750;
+
+    background: linear-gradient(90deg,
+            #8b5cf612,
+            #d4af3710,
+            #ff304f08);
+}
+
+
+/* =========================================
+   GOLDEN HOLOGRAPHIC PLATFORM
+========================================= */
+
+#orb-container {
+    filter:
+        drop-shadow(0 0 25px #8b5cf650) drop-shadow(0 0 30px #ff304f18) drop-shadow(0 0 15px #d4af3720);
+}
+
+#orb-container::after {
+    border: 2px solid #d4af3780;
+
+    box-shadow:
+        0 0 20px #d4af3740,
+        0 0 45px #ff304f20,
+        inset 0 0 20px #8b5cf640;
+}
+
+
+/* Additional segmented energy ring */
+
+#orb-container:not(:empty)::before {
+    content: "";
+    position: absolute;
+
+    bottom: 1%;
+    left: 4%;
+    width: 92%;
+    height: 21%;
+
+    border-radius: 50%;
+    border: 1px dashed #ffd16660;
+
+    box-shadow: 0 0 20px #d4af3715;
+
+    pointer-events: none;
+
+    animation: goldEnergy 5s ease-in-out infinite;
+}
+
+@keyframes goldEnergy {
+
+    0%,
+    100% {
+        opacity: .35;
+    }
+
+    50% {
+        opacity: .9;
+    }
+}
+
+
+/* =========================================
+   GOLD ACCENT BUTTONS
+========================================= */
+
+.primary {
+    border: 1px solid #d4af3770;
+
+    box-shadow:
+        0 0 25px #8b5cf640,
+        0 0 15px #d4af3720,
+        0 0 10px #ff304f15;
+}
+
+.primary:hover {
+    border-color: #ffd166;
+
+    box-shadow:
+        0 0 30px #8b5cf650,
+        0 0 25px #ffd16640,
+        0 0 20px #ff304f25;
+}
+
+.secondary {
+    border-color: #d4af3740;
+}
+
+.secondary:hover {
+    color: #ffd166;
+
+    border-color: #ffd166;
+
+    background: #d4af3712;
+
+    box-shadow: 0 0 25px #d4af3725;
+}
+
+
+/* =========================================
+   TRIPLE COLOUR TECH POINTER
+========================================= */
+
+.tech-pointer {
+    color: #ffd166;
+
+    filter:
+        drop-shadow(0 0 5px #ffd16680) drop-shadow(0 0 5px #8b5cf650);
+}
+
+.pointer-ring {
+    border: 1px dashed #ffd166;
+
+    border-top-color: #ff304f;
+    border-bottom-color: #8b5cf6;
+}
+
+.pointer-inner {
+    border-color: #d4af37;
+}
+
+.pointer-dot {
+    background: #ffd166;
+
+    box-shadow: 0 0 12px #ffd166;
+}
+
+.crosshair-x,
+.crosshair-y {
+    color: #ffd166;
+}
+
+.pointer-hover {
+    color: #ffd166;
+    width: 65px;
+    height: 65px;
+}
+
+.pointer-hover .pointer-ring {
+    border-color: #ffd166;
+    border-top-color: #ff304f;
+    border-bottom-color: #8b5cf6;
+}
+
+.pointer-click {
+    width: 25px;
+    height: 25px;
+}
+
+.pointer-click .pointer-dot {
+    background: #ff304f;
+
+    box-shadow: 0 0 15px #ff304f;
+}
+
+
+/* Triple colour cursor spotlight */
+
+#cursor-glow {
+    background: radial-gradient(circle,
+            #ffd1660d,
+            #ff304f09 25%,
+            #8b5cf60a 45%,
+            transparent 70%);
+}
+
+
+/* =========================================
+   ABOUT, SKILLS AND PROJECTS
+========================================= */
+
+.page {
+    background:
+        radial-gradient(ellipse at top right,
+            #d4af370b,
+            transparent 35%),
+        radial-gradient(ellipse at center right,
+            #ff304f12,
+            transparent 40%),
+        radial-gradient(ellipse at bottom left,
+            #8b5cf615,
+            transparent 50%);
+}
+
+.eyebrow,
+.card-number {
+    color: #ffd166;
+}
+
+.page-title span {
+    background: linear-gradient(90deg,
+            #a78bfa,
+            #ffd166,
+            #ff506c);
+
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.tech-card:hover {
+    border-color: #d4af3780;
+
+    box-shadow:
+        0 15px 35px #8b5cf620,
+        0 0 20px #d4af3715,
+        0 0 15px #ff304f15;
+}
+
+.tags span:hover {
+    color: #ffd166;
+    border-color: #d4af37;
+    background: #d4af3715;
+}
+
+
+/* =========================================
+   GOLDEN SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(#8b5cf6,
+            #ffd166,
+            #ff304f);
+}
+
+::selection {
+    background: #d4af37;
+    color: #080910;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #orb-container:not(:empty)::before {
+        animation: none;
+    }
+}
+
+/* =====================================
+   FINAL COLOUR BALANCE
+===================================== */
+
+:root {
+    --gold: #d4af37;
+    --purple: #a78bfa;
+    --red: #dc143c;
+}
+
+/* Balanced gaming background */
+
+.hero {
+    background:
+        radial-gradient(ellipse at 80% 50%,
+            #7137db30,
+            transparent 45%),
+        radial-gradient(ellipse at 100% 0%,
+            #dc143c10,
+            transparent 35%),
+        radial-gradient(ellipse at 0% 100%,
+            #d4af3708,
+            transparent 40%),
+        #080910;
+}
+
+/* Subtle circuit lines */
+
+.hero::before {
+    opacity: 0.28;
+}
+
+/* Gaming grid */
+
+.hero::after {
+    opacity: 0.25;
+}
+
+/* Professional logo */
+
+.logo {
+    background: linear-gradient(110deg, #e5c76b, #d4af37);
+
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Navigation */
+
+nav {
+    border-color: #d4af3725;
+}
+
+.nav-links a.active,
+.nav-links a:hover {
+    color: #d4af37;
+}
+
+.nav-links a.active::after {
+    background: #d4af37;
+    box-shadow: 0 0 8px #d4af3750;
+}
+
+/* Restore original violet identity */
+
+.hero h1 span {
+    color: #a78bfa;
+    text-shadow: 0 0 25px #8b5cf650;
+}
+
+.hero h2 {
+    background: linear-gradient(90deg, #ffffff, #a78bfa);
+
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.status {
+    color: #d4af37;
+    border-color: #d4af3740;
+    background: #d4af3708;
+}
+
+/* Simplified premium buttons */
+
+.primary {
+    background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+
+    border: 1px solid #d4af3750;
+    box-shadow: 0 0 20px #8b5cf630;
+}
+
+.primary:hover {
+    border-color: #d4af37;
+    box-shadow: 0 0 25px #8b5cf650;
+}
+
+.secondary {
+    color: #f5f3ff;
+    border-color: #d4af3740;
+}
+
+.secondary:hover {
+    color: #d4af37;
+    background: #d4af370c;
+}
+
+/* Globe platform */
+
+#orb-container {
+    filter: drop-shadow(0 0 20px #8b5cf650);
+}
+
+#orb-container::after {
+    border-color: #d4af3750;
+
+    box-shadow:
+        0 0 20px #8b5cf640,
+        0 0 10px #d4af3715;
+}
+
+/* Refined technical pointer */
+
+.tech-pointer {
+    color: #d4af37;
+    filter: drop-shadow(0 0 5px #d4af3750);
+}
+
+.pointer-ring,
+.pointer-hover .pointer-ring {
+    border: 1px dashed #d4af37;
+}
+
+.pointer-inner {
+    border-color: #d4af3760;
+}
+
+.pointer-dot {
+    background: #dc143c;
+    box-shadow: 0 0 8px #dc143c;
+}
+
+.crosshair-x,
+.crosshair-y {
+    color: #d4af37;
+}
+
+.pointer-hover {
+    color: #d4af37;
+}
+
+/* Soft cursor spotlight */
+
+#cursor-glow {
+    background: radial-gradient(circle,
+            #8b5cf612,
+            #dc143c06 40%,
+            transparent 70%);
+}
+
+/* Consistent inner pages */
+
+.page-title span {
+    background: linear-gradient(90deg, #a78bfa, #c4b5fd);
+
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.eyebrow,
+.card-number {
+    color: #d4af37;
+}
+
+.tech-card:hover {
+    border-color: #d4af3760;
+    box-shadow: 0 15px 35px #8b5cf620;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #8b5cf6;
+}
+
+/* =========================================
+   NEBULA PROTOCOL - PREMIUM GAMING THEME
+========================================= */
+
+:root {
+    --deep-space: #060810;
+    --neon-violet: #8b5cf6;
+    --ice-cyan: #54e6ff;
+    --champagne: #e9ba70;
+    --crimson: #ff466a;
+}
+
+/* CINEMATIC BACKGROUND */
+
+body {
+    background: var(--deep-space);
+}
+
+.hero {
+    background:
+        radial-gradient(ellipse at 85% 65%,
+            #0891b22b,
+            transparent 42%),
+        radial-gradient(ellipse at 68% 35%,
+            #6d28d940,
+            transparent 48%),
+        radial-gradient(ellipse at 0% 100%,
+            #b91c3820,
+            transparent 35%),
+        radial-gradient(ellipse at 100% 0%,
+            #e9ba7010,
+            transparent 30%),
+        linear-gradient(125deg,
+            #060810,
+            #100b20,
+            #07131e);
+}
+
+/* Preserve futuristic circuit lines */
+
+.hero::before {
+    opacity: .42;
+    filter: drop-shadow(0 0 5px #54e6ff40);
+}
+
+/* Holographic gaming floor */
+
+.hero::after {
+    background-image:
+        linear-gradient(#54e6ff35 1px,
+            transparent 1px),
+        linear-gradient(90deg,
+            #8b5cf640 1px,
+            transparent 1px);
+
+    background-size: 55px 55px;
+    opacity: .35;
+}
+
+
+/* =========================================
+   GLASS NAVIGATION
+========================================= */
+
+nav {
+    background: linear-gradient(110deg,
+            #100d20e8,
+            #091925d9);
+
+    border: 1px solid #54e6ff25;
+
+    box-shadow:
+        0 0 30px #8b5cf610,
+        inset 0 -1px 0 #54e6ff30;
+}
+
+.logo {
+    background: linear-gradient(110deg,
+            #ffffff,
+            #c4b5fd,
+            #54e6ff);
+
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-links a.active,
+.nav-links a:hover {
+    color: var(--ice-cyan);
+    text-shadow: 0 0 12px #54e6ff60;
+}
+
+.nav-links a.active::after {
+    background: linear-gradient(90deg,
+            #8b5cf6,
+            #54e6ff);
+
+    box-shadow: 0 0 12px #54e6ff60;
+}
+
+
+/* =========================================
+   PREMIUM HERO TYPOGRAPHY
+========================================= */
+
+.hero h1 {
+    color: #f6f5ff;
+
+    text-shadow:
+        0 5px 30px #8b5cf625,
+        0 0 70px #8b5cf615;
+}
+
+.hero h1 span {
+    color: var(--ice-cyan);
+
+    text-shadow:
+        0 0 20px #54e6ff80,
+        0 0 45px #54e6ff40;
+}
+
+.hero h2 {
+    background: linear-gradient(90deg,
+            #ffffff,
+            #c4b5fd,
+            #54e6ff);
+
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero .description {
+    color: #aab0c6;
+}
+
+.status {
+    color: #a5f3fc;
+    border-color: #54e6ff40;
+
+    background: linear-gradient(90deg,
+            #54e6ff09,
+            #8b5cf612);
+
+    box-shadow: 0 0 15px #54e6ff0a;
+}
+
+
+/* =========================================
+   GLOWING ENERGY BUTTONS
+========================================= */
+
+.primary {
+    background: linear-gradient(125deg,
+            #7c3aed,
+            #5934b5,
+            #3649aa);
+
+    border: 1px solid #a78bfa80;
+
+    box-shadow:
+        0 0 25px #8b5cf640,
+        0 5px 20px #00000050;
+}
+
+.primary:hover {
+    border-color: #54e6ff;
+
+    box-shadow:
+        0 0 30px #8b5cf650,
+        0 0 25px #54e6ff30;
+}
+
+.secondary {
+    color: #d8f5ff;
+    background: #54e6ff08;
+    border: 1px solid #54e6ff40;
+}
+
+.secondary:hover {
+    color: #ffffff;
+    background: #54e6ff15;
+    border-color: #54e6ff;
+    box-shadow: 0 0 25px #54e6ff25;
+}
+
+
+/* =========================================
+   NEURAL GLOBE ATMOSPHERE
+========================================= */
+
+#orb-container {
+    filter:
+        drop-shadow(0 0 25px #8b5cf660) drop-shadow(0 0 45px #54e6ff25);
+}
+
+/* Holographic platform */
+
+#orb-container::after {
+    border-color: #54e6ff80;
+
+    background: radial-gradient(ellipse,
+            #54e6ff20,
+            #8b5cf615,
+            transparent 75%);
+
+    box-shadow:
+        0 0 20px #54e6ff50,
+        0 0 45px #8b5cf630,
+        inset 0 0 20px #54e6ff30;
+}
+
+/* Retain golden outer energy ring */
+
+#orb-container:not(:empty)::before {
+    border-color: #e9ba7070;
+    box-shadow: 0 0 20px #e9ba7025;
+}
+
+
+/* =========================================
+   CYBERNETIC POINTER FOLLOWER
+========================================= */
+
+.tech-pointer {
+    color: var(--ice-cyan);
+
+    filter:
+        drop-shadow(0 0 6px #54e6ff80) drop-shadow(0 0 4px #8b5cf650);
+}
+
+.pointer-ring {
+    border: 1px dashed #54e6ff;
+    border-top-color: #a78bfa;
+    border-bottom-color: #a78bfa;
+}
+
+.pointer-inner {
+    border-color: #e9ba70;
+    opacity: .6;
+}
+
+.pointer-dot {
+    background: #ff466a;
+    box-shadow: 0 0 10px #ff466a;
+}
+
+.crosshair-x,
+.crosshair-y {
+    color: #54e6ff;
+}
+
+.pointer-hover {
+    color: #e9ba70;
+    width: 65px;
+    height: 65px;
+}
+
+.pointer-hover .pointer-ring {
+    border-color: #e9ba70;
+}
+
+.pointer-hover .crosshair-x,
+.pointer-hover .crosshair-y {
+    color: #e9ba70;
+}
+
+.pointer-click {
+    width: 25px;
+    height: 25px;
+}
+
+.pointer-click .pointer-ring {
+    border-color: #ff466a;
+}
+
+/* Make the cursor spotlight visible
+   above the hero background */
+
+#cursor-glow {
+    z-index: 5;
+
+    background: radial-gradient(circle,
+            #54e6ff08,
+            #8b5cf607 35%,
+            transparent 70%);
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   ABOUT, SKILLS AND PROJECTS
+========================================= */
+
+.page {
+    background:
+        radial-gradient(ellipse at top right,
+            #0891b220,
+            transparent 40%),
+        radial-gradient(ellipse at bottom left,
+            #6d28d925,
+            transparent 50%),
+        #060810;
+}
+
+.page-title span {
+    background: linear-gradient(100deg,
+            #c4b5fd,
+            #8b5cf6,
+            #54e6ff);
+
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.eyebrow {
+    color: #54e6ff;
+}
+
+.card-number {
+    color: #e9ba70;
+}
+
+.tech-card {
+    background: linear-gradient(145deg,
+            #151025,
+            #0b1621);
+
+    border-color: #54e6ff18;
+}
+
+.tech-card:hover {
+    border-color: #54e6ff70;
+
+    box-shadow:
+        0 15px 35px #8b5cf620,
+        0 0 25px #54e6ff15;
+}
+
+.tags span {
+    color: #c4b5fd;
+    border-color: #8b5cf640;
+    background: #8b5cf610;
+}
+
+.tags span:hover {
+    color: #54e6ff;
+    border-color: #54e6ff;
+    background: #54e6ff10;
+}
+
+
+/* =========================================
+   FINAL DETAILS
+========================================= */
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(#8b5cf6,
+            #54e6ff);
+}
+
+::selection {
+    background: #54e6ff;
+    color: #060810;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid #54e6ff;
+    outline-offset: 5px;
+}
+
+@media (max-width: 768px) {
+    .hero::before {
+        opacity: .22;
+    }
+
+    .hero::after {
+        opacity: .2;
+    }
+}
+
+/* =========================================
+   COSMIC GAMING BACKGROUND
+========================================= */
+
+.hero {
+    isolation: isolate;
+    overflow: hidden;
+
+    background:
+        radial-gradient(ellipse at 80% 40%,
+            #261052,
+            transparent 45%),
+        radial-gradient(ellipse at 100% 80%,
+            #003343,
+            transparent 45%),
+        radial-gradient(ellipse at 0% 100%,
+            #380c25,
+            transparent 40%),
+        linear-gradient(135deg,
+            #03050d,
+            #090615,
+            #050e19);
+}
+
+.cosmic-background {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -2;
+}
+
+
+/* =========================================
+   ANIMATED COSMIC AURORA
+========================================= */
+
+.aurora {
+    position: absolute;
+    width: 100%;
+    height: 45%;
+    border-radius: 50%;
+    filter: blur(90px);
+    will-change: transform;
+}
+
+.aurora-one {
+    top: 15%;
+    right: -30%;
+
+    background: linear-gradient(90deg,
+            transparent,
+            #7928ca70,
+            #8b5cf680,
+            #00d4ff45,
+            transparent);
+
+    transform: rotate(-35deg);
+    animation: auroraFlow 14s ease-in-out infinite;
+}
+
+.aurora-two {
+    bottom: -20%;
+    left: -30%;
+
+    background: linear-gradient(90deg,
+            transparent,
+            #ff174445,
+            #d4af3725,
+            #7928ca60,
+            transparent);
+
+    transform: rotate(-25deg);
+    animation: auroraFlow 18s ease-in-out infinite reverse;
+}
+
+@keyframes auroraFlow {
+
+    0%,
+    100% {
+        transform: rotate(-35deg) translateY(0) scale(1);
+    }
+
+    50% {
+        transform: rotate(-25deg) translateY(-50px) scale(1.15);
+    }
+}
+
+
+/* =========================================
+   DISTANT STAR FIELD
+========================================= */
+
+.star-field {
+    position: absolute;
+    inset: -40px;
+
+    background-image:
+        radial-gradient(1px 1px at 25px 40px,
+            #ffffff90 99%,
+            transparent),
+        radial-gradient(1px 1px at 80px 110px,
+            #a78bfa90 99%,
+            transparent),
+        radial-gradient(1.5px 1.5px at 150px 70px,
+            #54e6ff90 99%,
+            transparent),
+        radial-gradient(1px 1px at 200px 180px,
+            #e9ba7080 99%,
+            transparent),
+        radial-gradient(1px 1px at 45px 190px,
+            #ff466a80 99%,
+            transparent);
+
+    background-size:
+        227px 263px,
+        319px 347px,
+        421px 389px,
+        293px 457px,
+        367px 281px;
+
+    opacity: .45;
+
+    animation: starDrift 35s linear infinite alternate;
+}
+
+@keyframes starDrift {
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(30px, -30px);
+    }
+}
+
+
+/* =========================================
+   CINEMATIC DIAGONAL ENERGY BEAMS
+========================================= */
+
+.energy-beams {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(125deg,
+            transparent 35%,
+            #8b5cf608 35.2%,
+            #8b5cf615 44%,
+            transparent 44.2%),
+        linear-gradient(125deg,
+            transparent 52%,
+            #54e6ff12 52.2%,
+            #54e6ff05 60%,
+            transparent 60.2%),
+        linear-gradient(125deg,
+            transparent 73%,
+            #e9ba7010 73.2%,
+            transparent 74%);
+
+    mask-image: linear-gradient(to right,
+            transparent 15%,
+            black);
+}
+
+
+/* =========================================
+   GAMING HUD CORNER FRAME
+========================================= */
+
+.hud-frame {
+    position: absolute;
+
+    top: 120px;
+    bottom: 25px;
+    left: 25px;
+    right: 25px;
+
+    background:
+        linear-gradient(#54e6ff70, #54e6ff70) top left / 65px 1px,
+        linear-gradient(#54e6ff70, #54e6ff70) top left / 1px 65px,
+
+        linear-gradient(#8b5cf680, #8b5cf680) top right / 65px 1px,
+        linear-gradient(#8b5cf680, #8b5cf680) top right / 1px 65px,
+
+        linear-gradient(#ff466a70, #ff466a70) bottom left / 65px 1px,
+        linear-gradient(#ff466a70, #ff466a70) bottom left / 1px 65px,
+
+        linear-gradient(#e9ba7080, #e9ba7080) bottom right / 65px 1px,
+        linear-gradient(#e9ba7080, #e9ba7080) bottom right / 1px 65px;
+
+    background-repeat: no-repeat;
+    opacity: .75;
+}
+
+
+/* =========================================
+   ENHANCED GAMING GRID FLOOR
+========================================= */
+
+.hero::after {
+    background-image:
+        linear-gradient(#54e6ff25 1px,
+            transparent 1px),
+        linear-gradient(90deg,
+            #8b5cf640 1px,
+            transparent 1px);
+
+    background-size: 65px 65px;
+    opacity: .4;
+
+    mask-image: linear-gradient(transparent,
+            black);
+}
+
+
+/* =========================================
+   KEEP TEXT SHARP AND READABLE
+========================================= */
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+}
+
+.hero h1 {
+    text-shadow:
+        0 0 40px #8b5cf630,
+        0 8px 30px #00000090;
+}
+
+
+/* =========================================
+   ENHANCE EXISTING GLOBE LIGHTING
+========================================= */
+
+#orb-container {
+    z-index: 2;
+
+    filter:
+        drop-shadow(0 0 25px #8b5cf660) drop-shadow(0 0 50px #54e6ff25);
+}
+
+
+/* =========================================
+   MOBILE OPTIMIZATION
+========================================= */
+
+@media (max-width: 768px) {
+
+    .aurora {
+        filter: blur(60px);
+        opacity: .65;
+    }
+
+    .hud-frame {
+        top: 155px;
+        bottom: 15px;
+        left: 12px;
+        right: 12px;
+    }
+
+    .star-field {
+        opacity: .3;
+    }
+
+    .hero::after {
+        opacity: .2;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .aurora,
+    .star-field {
+        animation: none;
+    }
+}
